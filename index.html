@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shashidhar Y R — Finance & Compliance Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0d1b3e;
+    --navy-mid: #162549;
+    --blue: #1a6fc4;
+    --blue-light: #2e8de8;
+    --gold: #c9a84c;
+    --gold-light: #e8c76a;
+    --cream: #f8f4ee;
+    --white: #ffffff;
+    --gray: #6b7280;
+    --gray-light: #e5e9f0;
+    --text: #1a1a2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(13,27,62,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    animation: slideDown 0.6s ease;
+  }
+  @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 1.2px;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,111,196,0.18) 0%, transparent 70%);
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; bottom: -100px; left: 40%;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.03;
+    background-image: linear-gradient(var(--white) 1px, transparent 1px), linear-gradient(90deg, var(--white) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    position: relative; z-index: 2;
+  }
+
+  .hero-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px); font-weight: 900;
+    color: var(--white); line-height: 1.05; margin-bottom: 8px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-title em { color: var(--gold); font-style: normal; display: block; }
+
+  .hero-role {
+    font-size: 17px; color: rgba(255,255,255,0.6);
+    margin-bottom: 32px; font-weight: 400; line-height: 1.6;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .hero-tag {
+    padding: 6px 16px; border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 20px; font-size: 12px; color: var(--gold-light);
+    font-weight: 500; letter-spacing: 0.5px;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px;
+    opacity: 0; animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .btn-primary {
+    padding: 14px 32px; background: var(--gold); color: var(--navy);
+    border: none; border-radius: 4px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 14px 32px; border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white); border-radius: 4px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Hero right panel */
+  .hero-stats-panel {
+    opacity: 0; animation: fadeLeft 0.9s 0.8s forwards;
+  }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid rgba(201,168,76,0.2); }
+  .stat-box {
+    padding: 32px 28px;
+    background: rgba(255,255,255,0.04);
+    border-right: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    transition: background 0.3s;
+  }
+  .stat-box:hover { background: rgba(201,168,76,0.07); }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 900;
+    color: var(--gold); line-height: 1; margin-bottom: 8px;
+  }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; letter-spacing: 0.5px; }
+
+  .contact-strip {
+    margin-top: 24px; padding: 20px 28px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .contact-item { font-size: 13px; color: rgba(255,255,255,0.65); display: flex; gap: 10px; align-items: center; }
+  .contact-item .dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 60px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 3.5px; text-transform: uppercase;
+    color: var(--blue); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 700;
+    color: var(--navy); line-height: 1.1; margin-bottom: 60px;
+  }
+  .title-line { width: 50px; height: 3px; background: var(--gold); margin-top: 16px; }
+
+  /* ─── ABOUT ─── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: start; }
+  .about-text p {
+    font-size: 17px; line-height: 1.8; color: #374151; margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--navy); font-weight: 600; }
+
+  .competencies { margin-top: 36px; }
+  .comp-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); font-weight: 600; margin-bottom: 16px; }
+  .comp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .comp-tag {
+    padding: 7px 14px; background: var(--cream); border: 1px solid var(--gray-light);
+    border-radius: 3px; font-size: 12px; color: var(--navy); font-weight: 500;
+    transition: all 0.2s;
+  }
+  .comp-tag:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
+
+  /* About aside */
+  .about-aside {}
+  .aside-card {
+    background: var(--navy); color: var(--white);
+    padding: 36px 32px; border-left: 4px solid var(--gold); margin-bottom: 16px;
+  }
+  .aside-card h4 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 4px; }
+  .aside-card p { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .aside-card .aside-num { font-family: 'DM Mono', monospace; font-size: 36px; color: var(--gold); font-weight: 500; margin-bottom: 4px; }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { background: var(--cream); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 22px; top: 8px; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--blue), var(--gold));
+  }
+
+  .job {
+    display: grid; grid-template-columns: 60px 1fr; gap: 32px;
+    margin-bottom: 64px; opacity: 0; transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+  .job.visible { opacity: 1; transform: translateY(0); }
+
+  .job-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--white); border: 3px solid var(--blue);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; position: relative; z-index: 2;
+    box-shadow: 0 0 0 6px rgba(26,111,196,0.1);
+  }
+  .job-dot-inner { width: 14px; height: 14px; border-radius: 50%; background: var(--blue); }
+
+  .job-content {}
+  .job-header {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 4px;
+  }
+  .job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--navy);
+  }
+  .job-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--blue); background: rgba(26,111,196,0.08);
+    padding: 3px 10px; border-radius: 2px; font-weight: 500;
+  }
+  .job-company {
+    font-size: 14px; color: var(--gold); font-weight: 600; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .job-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .job-bullets li {
+    font-size: 15px; line-height: 1.65; color: #4b5563;
+    padding-left: 20px; position: relative;
+  }
+  .job-bullets li::before {
+    content: '▸'; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 2px;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects { background: var(--navy); }
+  #projects .section-title { color: var(--white); }
+  #projects .section-label { color: var(--gold); }
+  #projects .title-line { background: var(--gold); }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .project-card {
+    padding: 32px 28px;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: rgba(255,255,255,0.03);
+    position: relative; overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .project-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--blue-light));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .project-card:hover { background: rgba(255,255,255,0.06); border-color: rgba(201,168,76,0.35); transform: translateY(-4px); }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    color: rgba(255,255,255,0.2); margin-bottom: 20px; font-weight: 500;
+  }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--white); margin-bottom: 12px; font-weight: 700;
+  }
+  .project-desc { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+
+  /* ─── ACHIEVEMENTS ─── */
+  #achievements { background: var(--white); }
+  .achievements-list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .achievement-card {
+    display: flex; gap: 20px; padding: 28px 24px;
+    background: var(--cream); border: 1px solid var(--gray-light);
+    transition: all 0.3s;
+  }
+  .achievement-card:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(201,168,76,0.12); }
+  .achievement-icon {
+    width: 48px; height: 48px; background: var(--navy); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .achievement-text h4 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .achievement-text p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+  /* ─── SKILLS ─── */
+  #skills { background: var(--cream); }
+  .skills-columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .skill-group h3 {
+    font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--blue); font-weight: 700; margin-bottom: 20px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--gray-light);
+  }
+  .skill-items { display: flex; flex-direction: column; gap: 12px; }
+  .skill-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: var(--text); font-weight: 500;
+  }
+  .skill-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* ─── EDUCATION ─── */
+  #education { background: var(--navy); }
+  #education .section-title { color: var(--white); }
+  #education .section-label { color: var(--gold); }
+  #education .title-line { background: var(--gold); }
+  .education-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .edu-card {
+    padding: 32px 28px; border: 1px solid rgba(201,168,76,0.2);
+    background: rgba(255,255,255,0.03);
+  }
+  .edu-year { font-family: 'DM Mono', monospace; font-size: 32px; color: var(--gold); font-weight: 500; margin-bottom: 16px; }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--white); margin-bottom: 8px; }
+  .edu-school { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 12px; line-height: 1.5; }
+  .edu-score { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 1px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080f22; padding: 60px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  footer .footer-name {
+    font-family: 'Playfair Display', serif; font-size: 28px;
+    color: var(--white); font-weight: 700;
+  }
+  footer .footer-name span { color: var(--gold); }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.4); }
+  footer .footer-links { display: flex; gap: 32px; margin-top: 8px; }
+  footer .footer-links a { font-size: 12px; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+  footer .footer-links a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">S<span>.</span>YR</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-label">Finance & Compliance Leader · Bangalore, India</div>
+      <h1 class="hero-title">
+        Shashidhar
+        <em>Y R</em>
+      </h1>
+      <p class="hero-role">
+        Senior Finance Professional with 11+ years driving asset recovery, contract compliance, and P2P operations across Fortune 500 companies.
+      </p>
+      <div class="hero-tags">
+        <span class="hero-tag">Asset Recovery</span>
+        <span class="hero-tag">ASC 606 / IFRS 15</span>
+        <span class="hero-tag">SAP S/4 HANA</span>
+        <span class="hero-tag">P2P Operations</span>
+        <span class="hero-tag">Power BI</span>
+      </div>
+      <div class="hero-cta">
+        <a href="mailto:Shashidhar.shashi92@gmail.com" class="btn-primary">Get In Touch</a>
+        <a href="https://www.linkedin.com/in/shashidhar-shashi-3a035a275" class="btn-outline" target="_blank">LinkedIn Profile</a>
+      </div>
+    </div>
+
+    <div class="hero-stats-panel">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-number">11+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">$4M+</div>
+          <div class="stat-label">Revenue Recovered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Fortune 500 Employers</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">1.5 HC</div>
+          <div class="stat-label">Efficiency Saved</div>
+        </div>
+      </div>
+      <div class="contact-strip">
+        <div class="contact-item"><span class="dot"></span>+91 8904735031</div>
+        <div class="contact-item"><span class="dot"></span>Shashidhar.shashi92@gmail.com</div>
+        <div class="contact-item"><span class="dot"></span>linkedin.com/in/shashidhar-shashi-3a035a275</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Who I Am</div>
+    <h2 class="section-title">Professional Summary<div class="title-line"></div></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am a <strong>Finance and Compliance professional</strong> with over 11 years of progressive experience across Asset Recovery, Contract Compliance (ASC 606 / IFRS 15), Procure-to-Pay, and Accounts Payable operations at world-class organisations including Hewlett Packard and Accenture.
+        </p>
+        <p>
+          My work centres on one thing: <strong>making sure organisations don't leave money on the table</strong>. From structured spend audits and duplicate payment detection to complex revenue leakage analysis and vendor negotiations, I bring rigorous analytical thinking to every engagement — and have delivered <strong>$4M+ in cumulative recoveries</strong> to prove it.
+        </p>
+        <p>
+          Beyond recovery, I am a <strong>team builder and process architect</strong>. I have led cross-functional, multi-geography teams, driven automation initiatives that eliminated 1.5 HC dependency, and built the documentation and training frameworks that sustain those gains over time.
+        </p>
+        <div class="competencies">
+          <div class="comp-label">Core Competencies</div>
+          <div class="comp-tags">
+            <span class="comp-tag">Revenue Leakage Analysis</span>
+            <span class="comp-tag">Contract Compliance</span>
+            <span class="comp-tag">Spend Audits</span>
+            <span class="comp-tag">Vendor Reconciliation</span>
+            <span class="comp-tag">GRNI / Open PO Analysis</span>
+            <span class="comp-tag">EMEA VAT Review</span>
+            <span class="comp-tag">Labor Rate Validation</span>
+            <span class="comp-tag">Stakeholder Management</span>
+            <span class="comp-tag">Team Leadership</span>
+            <span class="comp-tag">Credit Claim Management</span>
+            <span class="comp-tag">ERP Financial Controls</span>
+            <span class="comp-tag">Knowledge Transfer</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-aside">
+        <div class="aside-card">
+          <div class="aside-num">$1.5M</div>
+          <h4>FY2024 Recovery</h4>
+          <p>Revenue recovered in a single fiscal year at Hewlett Packard through structured compliance audits.</p>
+        </div>
+        <div class="aside-card" style="border-color: #2e8de8;">
+          <div class="aside-num" style="color:#2e8de8;">$1.2M</div>
+          <h4>FY2023 Recovery</h4>
+          <p>Contract compliance reviews and vendor negotiations delivering consistent year-on-year results.</p>
+        </div>
+        <div class="aside-card" style="border-color: #3cab6e;">
+          <div class="aside-num" style="color:#3cab6e;">1.5 HC</div>
+          <h4>Process Efficiency</h4>
+          <p>Headcount dependency eliminated through AP process redesign and intelligent workflow automation at Accenture.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Career History</div>
+    <h2 class="section-title">Professional Experience<div class="title-line"></div></h2>
+
+    <div class="timeline">
+
+      <div class="job">
+        <div class="job-dot"><div class="job-dot-inner"></div></div>
+        <div class="job-content">
+          <div class="job-header">
+            <div class="job-title">Supervisor – Asset Recovery</div>
+            <div class="job-period">Aug 2023 – Present</div>
+          </div>
+          <div class="job-company">Hewlett Packard (HP)</div>
+          <ul class="job-bullets">
+            <li>Lead contract compliance reviews under ASC 606 and IFRS 15 frameworks, ensuring accurate revenue recognition across complex supplier contracts.</li>
+            <li>Analyse supplier and customer contracts to identify financial impact areas and perform structured revenue leakage analysis.</li>
+            <li>Recovered <strong>$1.2M in FY2023</strong> and <strong>$1.5M in FY2024</strong> through targeted compliance audits and recovery negotiations.</li>
+            <li>Conduct duplicate payment audits and manage the full recovery lifecycle from identification to settlement.</li>
+            <li>Validate labor cost accuracy using rate cards and time-tracking data; oversee vendor billing preparation and reconciliations.</li>
+            <li>Mentor team members, manage weekly metrics reporting, and lead senior stakeholder and client escalation calls.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-dot"><div class="job-dot-inner"></div></div>
+        <div class="job-content">
+          <div class="job-header">
+            <div class="job-title">Senior Team Lead – Procure to Pay (SME)</div>
+            <div class="job-period">Mar 2022 – Aug 2023</div>
+          </div>
+          <div class="job-company">Accenture</div>
+          <ul class="job-bullets">
+            <li>Directed end-to-end P2P operations and invoice lifecycle management for global clients, achieving vendor query resolution within a 24-hour TAT.</li>
+            <li>Resolved complex GR/IR mismatches, price variances, and tax code discrepancies — improving AP efficiency and eliminating 1.5 HC dependency.</li>
+            <li>Led cross-country knowledge transfer sessions; authored process maps, DTPs, and Visio documentation.</li>
+            <li>Oversaw backlog reporting, KPI management, and daily production planning across a high-volume AP environment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-dot"><div class="job-dot-inner"></div></div>
+        <div class="job-content">
+          <div class="job-header">
+            <div class="job-title">Senior Quality Analyst – Product Safety Compliance</div>
+            <div class="job-period">Jul 2019 – Dec 2021</div>
+          </div>
+          <div class="job-company">Amazon Development Center Pvt Ltd</div>
+          <ul class="job-bullets">
+            <li>Reviewed ASIN compliance against global regulatory frameworks, auditing suppressed and approved listings using Amazon's internal compliance tools.</li>
+            <li>Managed non-compliance escalations, government regulation updates, and SOP alignment to ensure continuous regulatory adherence.</li>
+            <li>Cleared backlog clusters, improved daily productivity allocation, and trained new hires on compliance protocols.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="job-dot"><div class="job-dot-inner"></div></div>
+        <div class="job-content">
+          <div class="job-header">
+            <div class="job-title">Senior Finance Associate – Accounts Payable & Procurement</div>
+            <div class="job-period">Apr 2014 – Jul 2019</div>
+          </div>
+          <div class="job-company">Hewlett Packard Inc (HP)</div>
+          <ul class="job-bullets">
+            <li>Processed PO and Non-PO invoices in SAP (MIRO); conducted vendor statement reconciliations and month-end close activities.</li>
+            <li>Reviewed open POs and GRNI to identify unrecorded liabilities; performed high-value invoice verification for amounts exceeding $1M.</li>
+            <li>Prepared error analysis dashboards and team metrics reports; managed expense report processing and vendor aging follow-ups.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Initiatives & Audits</div>
+    <h2 class="section-title">Key Projects<div class="title-line"></div></h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <div class="project-name">Earned Volume Discount Optimization</div>
+        <div class="project-desc">Identified under-utilised volume discount thresholds in supplier contracts, enabling renegotiation and recovery of unclaimed credits across the supply base.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <div class="project-name">Damage Liability Audit</div>
+        <div class="project-desc">Conducted an end-to-end audit of damage liability claims, quantifying financial exposure and establishing structured recovery mechanisms with suppliers.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <div class="project-name">Spare Parts Credit Recovery</div>
+        <div class="project-desc">Led a cross-functional review of spare parts return policies, recovering credits owed under warranty and service agreements that had gone unclaimed.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <div class="project-name">Discount Management Framework</div>
+        <div class="project-desc">Designed and implemented a structured discount tracking framework to systematically prevent revenue leakage from missed or miscalculated supplier discounts.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">05</div>
+        <div class="project-name">Recycling Category Contract Audit</div>
+        <div class="project-desc">Audited recycling spend category contracts against ASC 606 and IFRS 15 standards, identifying compliance gaps and driving corrective actions with vendors.</div>
+      </div>
+      <div class="project-card">
+        <div class="project-num">06</div>
+        <div class="project-name">Labor Rate & Time Tracking Audit</div>
+        <div class="project-desc">Validated labor billing accuracy by reconciling rate cards against time-tracking data, recovering overbilled amounts across multiple vendor relationships.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-label">Recognition & Impact</div>
+    <h2 class="section-title">Key Achievements<div class="title-line"></div></h2>
+    <div class="achievements-list">
+      <div class="achievement-card">
+        <div class="achievement-icon">💰</div>
+        <div class="achievement-text">
+          <h4>$4M+ Cumulative Revenue Recovery</h4>
+          <p>Recovered over $4 million across multiple fiscal years through structured compliance audits, vendor negotiations, and revenue leakage analysis.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">⚙️</div>
+        <div class="achievement-text">
+          <h4>1.5 HC Process Efficiency Gain</h4>
+          <p>Redesigned AP workflows and automated key processes at Accenture, eliminating 1.5 headcount dependency and generating significant cost savings.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🏆</div>
+        <div class="achievement-text">
+          <h4>Monthly & Spot Award Winner – HP</h4>
+          <p>Recognised multiple times for exceptional performance in asset recovery operations and team leadership contributions.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🎖️</div>
+        <div class="achievement-text">
+          <h4>Cultural Coordinator – Finance Innovation Day</h4>
+          <p>Honoured as Cultural Coordinator for HP Finance Innovation Day — a cross-functional event recognised and appreciated by the CFO.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">📋</div>
+        <div class="achievement-text">
+          <h4>HP Finance Day Organiser</h4>
+          <p>Planned and executed HP Finance Day end-to-end — acknowledged at the executive level for impact, logistics, and business engagement.</p>
+        </div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">❤️</div>
+        <div class="achievement-text">
+          <h4>CSR Leadership</h4>
+          <p>Led meaningful CSR initiatives including orphanage support, hospice kit drives, and sports equipment donations for visually impaired children.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">Skills & Expertise<div class="title-line"></div></h2>
+    <div class="skills-columns">
+      <div class="skill-group">
+        <h3>Domain Expertise</h3>
+        <div class="skill-items">
+          <div class="skill-item"><span class="skill-dot"></span>Asset Recovery & Revenue Leakage</div>
+          <div class="skill-item"><span class="skill-dot"></span>Contract Compliance (ASC 606 / IFRS 15)</div>
+          <div class="skill-item"><span class="skill-dot"></span>Procure-to-Pay (P2P) Operations</div>
+          <div class="skill-item"><span class="skill-dot"></span>Accounts Payable & Vendor Reconciliation</div>
+          <div class="skill-item"><span class="skill-dot"></span>Spend Audits & Credit Claim Management</div>
+          <div class="skill-item"><span class="skill-dot"></span>EMEA VAT & Tax Review</div>
+          <div class="skill-item"><span class="skill-dot"></span>GRNI & Open PO Analysis</div>
+          <div class="skill-item"><span class="skill-dot"></span>Labor Rate & Cost Analysis</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Technical Tools & ERP</h3>
+        <div class="skill-items">
+          <div class="skill-item"><span class="skill-dot"></span>SAP 7.0 & S/4 HANA</div>
+          <div class="skill-item"><span class="skill-dot"></span>NetSuite (Oracle)</div>
+          <div class="skill-item"><span class="skill-dot"></span>Power BI & Data Analytics</div>
+          <div class="skill-item"><span class="skill-dot"></span>Advanced MS Excel (2019)</div>
+          <div class="skill-item"><span class="skill-dot"></span>Tally ERP 9.0</div>
+          <div class="skill-item"><span class="skill-dot"></span>MS Office Suite</div>
+          <div class="skill-item"><span class="skill-dot"></span>Financial Dashboards & Reporting</div>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Leadership & Languages</h3>
+        <div class="skill-items">
+          <div class="skill-item"><span class="skill-dot"></span>Team Leadership & Mentoring</div>
+          <div class="skill-item"><span class="skill-dot"></span>Stakeholder & Client Management</div>
+          <div class="skill-item"><span class="skill-dot"></span>Process Design & Improvement</div>
+          <div class="skill-item"><span class="skill-dot"></span>Knowledge Transfer Programs</div>
+          <div class="skill-item"><span class="skill-dot"></span>Cross-functional Collaboration</div>
+          <div class="skill-item"><span class="skill-dot"></span>English — Professional Proficiency</div>
+          <div class="skill-item"><span class="skill-dot"></span>Hindi — Professional Proficiency</div>
+          <div class="skill-item"><span class="skill-dot"></span>Kannada — Native Language</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Academic Background</div>
+    <h2 class="section-title">Education<div class="title-line"></div></h2>
+    <div class="education-grid">
+      <div class="edu-card">
+        <div class="edu-year">2014</div>
+        <div class="edu-degree">Bachelor of Commerce (B.Com)</div>
+        <div class="edu-school">St Theresa Institution of Management Studies, Bangalore University</div>
+        <div class="edu-score">Score: 65%</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2011</div>
+        <div class="edu-degree">PUC – Pre-University Course</div>
+        <div class="edu-school">MS Ramaiah PU College</div>
+        <div class="edu-score">Score: 65%</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2009</div>
+        <div class="edu-degree">SSLC – Secondary School</div>
+        <div class="edu-school">Oxford Public School</div>
+        <div class="edu-score">Score: 63%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Shashidhar <span>Y R</span></div>
+  <p>Finance & Compliance Leader · Bangalore, India</p>
+  <div class="footer-links">
+    <a href="mailto:Shashidhar.shashi92@gmail.com">Email</a>
+    <a href="tel:+918904735031">Phone</a>
+    <a href="https://www.linkedin.com/in/shashidhar-shashi-3a035a275" target="_blank">LinkedIn</a>
+  </div>
+  <p style="margin-top:24px;">Open to Senior Finance, Compliance, Asset Recovery & P2P Leadership roles globally.</p>
+</footer>
+
+<script>
+  // Scroll animation for timeline jobs
+  const jobs = document.querySelectorAll('.job');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  jobs.forEach(j => observer.observe(j));
+</script>
+</body>
+</html>
